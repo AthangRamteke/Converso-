@@ -35,6 +35,16 @@
   const fullDate = (iso) => new Date(iso.endsWith("Z") || /[+-]\d\d:\d\d$/.test(iso) ? iso : iso + "Z").toLocaleString();
 
   // ---------------- Login / logout ----------------
+  // Eye button: show or hide the password while typing.
+  $("#pw-toggle").addEventListener("click", () => {
+    const pw = $("#pw");
+    const show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    $("#pw-toggle").setAttribute("aria-pressed", String(show));
+    $("#pw-toggle").setAttribute("aria-label", show ? "Hide password" : "Show password");
+    pw.focus();
+  });
+
   $("#login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     key = $("#pw").value;

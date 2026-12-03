@@ -24,7 +24,7 @@ The demo is set up for *Verdant Labs Academy*, a fictional training institute. R
 | **Data storage** | SQLAlchemy: SQLite locally, Postgres (Neon/Supabase) in production. Tables: `leads`, `chat_messages`, `activity_log`. |
 | **Automation workflow** | On submit: save → AI qualifies (score 0–100, hot/warm/cold, summary, personalised reply) → email the admin → email the lead → mark processed. Every step is logged, and the page shows it running live. |
 | **Course catalogue** | Course cards (duration, mode, fee, EMI, next batch, topics) rendered from the same knowledge base the AI answers from. "Ask Converso" starts a chat about the course; "Enquire" pre-fills the form. |
-| **Admin dashboard** | Password-protected. Stats with conversion rate, a **leads-by-course chart** (hot/warm/cold stacked bars), leads table with hot/warm/cold and stage filters, a **sales pipeline** (New → Contacted → Enrolled / Lost) per lead, AI summary and AI-written reply, chat transcripts, live activity feed, CSV export. The leads table, chat list and activity feed each scroll inside a fixed-height panel (the leads table keeps its header visible), so the page stays the same length as leads come in. |
+| **Admin dashboard** | Password-protected. Stats with conversion rate, a **leads-by-course chart** (hot/warm/cold stacked bars), leads table with hot/warm/cold and stage filters, a **sales pipeline** (New → Contacted → Enrolled / Lost) per lead, AI summary and AI-written reply, a **delete lead** button (asks for confirmation, then removes the lead and its activity entries and logs the deletion), chat transcripts, live activity feed, CSV export. The password field has a show/hide eye button. The leads table, chat list and activity feed each scroll inside a fixed-height panel (the leads table keeps its header visible), so the page stays the same length as leads come in. |
 | **Social preview** | Open Graph tags and a 1200×630 screenshot ([`static/og.png`](static/og.png)), so the live link shows a card with picture, title and description when shared on WhatsApp, LinkedIn or Slack. Chat apps cache previews: if an old plain card shows, share the link as `https://converso-ai-mu.vercel.app/?v=2`, or refresh it in LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/). |
 | **Deployment** | Dockerfile + Render blueprint (`render.yaml`). Health check at `/health`, API docs at `/docs`. |
 
@@ -136,6 +136,7 @@ docker run -p 8000:8000 --env-file .env converso
 | GET | `/api/admin/stats` | Counts for the dashboard |
 | GET | `/api/admin/leads` · `/leads.csv` | Leads as JSON or CSV |
 | PATCH | `/api/admin/leads/{id}` | `{stage}`: move a lead through the pipeline |
+| DELETE | `/api/admin/leads/{id}` | Permanently delete a lead and its activity entries |
 | GET | `/api/admin/analytics/by-course` | Lead counts per course by temperature (chart data) |
 | GET | `/api/admin/chats` · `/chats/{id}` | Chat sessions and transcripts |
 | GET | `/api/admin/activity` | Automation activity feed |
