@@ -1,0 +1,63 @@
+{
+  "_note": "Sample data for a fictional business. Replace this file to point Converso at any business.",
+  "business": {
+    "name": "Verdant Labs Academy",
+    "tagline": "Hands-on AI, Python and web development training for builders",
+    "location": "Baner, Pune, India (classes also run live online)",
+    "contact_email": "hello@verdantlabs.example",
+    "phone": "+91 00000 00000",
+    "hours": "Mon–Sat, 10:00 AM – 7:00 PM IST"
+  },
+  "courses": [
+    {
+      "name": "AI & Machine Learning (AIML)",
+      "duration": "12 weeks",
+      "mode": "Online live + weekend lab in Pune",
+      "fee_inr": 34999,
+      "level": "Beginner (basic Python helps)",
+      "next_batch": "12 January 2027",
+      "covers": ["Python for data", "NumPy & Pandas", "Statistics for ML", "Supervised & unsupervised learning", "Scikit-learn", "Model evaluation", "Capstone project"]
+    },
+    {
+      "name": "Deep Learning",
+      "duration": "10 weeks",
+      "mode": "Online live",
+      "fee_inr": 39999,
+      "level": "Intermediate (Python + basic ML required)",
+      "next_batch": "5 January 2027",
+      "covers": ["Neural networks from scratch", "PyTorch", "CNNs for computer vision", "RNNs & Transformers", "Transfer learning", "Deploying deep learning models"]
+    },
+    {
+      "name": "Python Programming",
+      "duration": "6 weeks",
+      "mode": "Online live",
+      "fee_inr": 14999,
+      "level": "Beginner (no coding experience needed)",
+      "next_batch": "19 January 2027",
+      "covers": ["Python basics & data types", "Functions & OOP", "Files & error handling", "APIs & web scraping", "Automation scripts", "Mini projects"]
+    },
+    {
+      "name": "React Development",
+      "duration": "8 weeks",
+      "mode": "Hybrid (Pune campus + online)",
+      "fee_inr": 24999,
+      "level": "Beginner–Intermediate (HTML, CSS & JavaScript basics)",
+      "next_batch": "2 February 2027",
+      "covers": ["Modern JavaScript (ES6+)", "React components & hooks", "State management", "Routing", "Calling REST APIs", "Deploying a portfolio app"]
+    }
+  ],
+  "policies": {
+    "emi": "No-cost EMI available on all courses over ₹20,000 (3, 6 or 9 months).",
+    "refund": "Full refund if you withdraw within the first 7 days of the batch.",
+    "certificate": "Certificate of completion after finishing the capstone project.",
+    "placement": "Placement assistance: resume review, mock interviews and referrals to hiring partners. No guaranteed placement.",
+    "scholarship": "Up to 20% scholarship for students and women in tech — ask a counsellor.",
+    "demo_class": "A free 60-minute demo class runs every Saturday at 11:00 AM IST."
+  },
+  "faqs": [
+    {"q": "Do I need a coding background?", "a": "Not for Python Programming — it starts from zero. AIML is beginner-friendly, Deep Learning needs Python and basic ML, and React needs HTML, CSS and JavaScript basics."},
+    {"q": "Are classes recorded?", "a": "Yes, every live class is recorded and available for 12 months."},
+    {"q": "What is the batch size?", "a": "Batches are capped at 30 learners so mentors can review every project."},
+    {"q": "How do I enrol?", "a": "Fill the enquiry form on this page and a counsellor will reach out within one working day."}
+  ]
+}

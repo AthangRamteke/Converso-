@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Converso — AI Business Automation Assistant</title>
+  <meta name="description" content="Converso answers questions, captures leads, scores them with AI and follows up automatically." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f2418'/><circle cx='22' cy='22' r='4' fill='%238b3dff'/><text x='7' y='22' font-family='Georgia' font-size='17' fill='%23f4eddf'>c</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/base.css?v=3" />
+  <link rel="stylesheet" href="/static/css/site.css?v=3" />
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">Converso<span class="dot"></span></a>
+      <nav class="nav-links">
+        <a href="#assistant">Assistant</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#enquire">Enquire</a>
+      </nav>
+      <a href="/admin" class="btn btn-ghost btn-sm">Admin <span class="arrow">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-bg" data-reveal="circle" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill" data-reveal="fade">
+            <span class="live-dot"></span> AI assistant · live for <strong id="biz-name">Verdant Labs Academy</strong>
+          </span>
+
+          <h1 class="hero-title" data-reveal-group>
+            <span class="line-mask"><span style="--d:100ms">Every conversation,</span></span>
+            <span class="line-mask"><span style="--d:220ms">a <em class="volt-word">customer</em></span></span>
+            <span class="line-mask"><span style="--d:340ms">in the making.</span></span>
+          </h1>
+
+          <p class="lede" data-reveal="fade" style="--d:500ms">
+            Converso answers visitor questions with AI, captures their details, scores every lead
+            and sends a personalised follow-up — automatically, in seconds.
+          </p>
+
+          <div class="hero-cta" data-reveal="fade" style="--d:620ms">
+            <a href="#assistant" class="btn btn-primary">Talk to Converso <span class="arrow">→</span></a>
+            <a href="#enquire" class="btn btn-ghost">Send an enquiry</a>
+          </div>
+
+          <ul class="hero-facts" data-reveal="fade" style="--d:740ms">
+            <li><strong>LLM</strong> answers grounded in business data</li>
+            <li><strong>AI</strong> lead scoring: hot / warm / cold</li>
+            <li><strong>Auto</strong> email alerts & replies</li>
+          </ul>
+        </div>
+
+        <!-- Agent console: a looping illustration of what Converso does per visitor -->
+        <div class="console" data-reveal="diag" style="--d:300ms" aria-label="Example of Converso handling a visitor">
+          <div class="console-bar">
+            <span></span><span></span><span></span>
+            <p class="mono">converso · agent run</p>
+          </div>
+          <ol class="console-body mono" id="console-body"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ASSISTANT ================= -->
+    <section class="section" id="assistant">
+      <div class="container assistant-grid">
+        <div class="assistant-copy">
+          <p class="eyebrow" data-reveal="wipe">01 — The assistant</p>
+          <h2 class="section-title" data-reveal-group>
+            <span class="line-mask"><span>Ask it anything</span></span>
+            <span class="line-mask"><span style="--d:120ms">about the academy.</span></span>
+          </h2>
+          <p class="muted" data-reveal="fade" style="--d:200ms">
+            Courses, fees, batch dates, EMI, refunds, placement help. Converso answers only from the
+            business's own knowledge base — and when it senses you're ready to enrol, it offers a
+            counsellor callback.
+          </p>
+          <div class="chips" data-reveal="fade" style="--d:300ms">
+            <button class="chip" data-q="Which course should I take if I'm new to coding?">New to coding?</button>
+            <button class="chip" data-q="What's the fee for the Deep Learning course and is EMI available?">Deep Learning fees & EMI</button>
+            <button class="chip" data-q="When does the next React Development batch start?">Next React batch</button>
+            <button class="chip" data-q="What's the difference between the AIML and Deep Learning courses?">AIML vs Deep Learning</button>
+            <button class="chip" data-q="Do you offer placement assistance?">Placements</button>
+            <button class="chip" data-q="I want to enrol — can someone call me?">I want to enrol</button>
+          </div>
+        </div>
+
+        <div class="chat" data-reveal="circle" style="--d:150ms">
+          <div class="chat-head">
+            <div class="avatar">C</div>
+            <div>
+              <p class="chat-name">Converso</p>
+              <p class="chat-status"><span class="live-dot"></span> <span id="mode-label">Online</span></p>
+            </div>
+            <button class="chat-reset" id="chat-reset" title="Start a new conversation">New chat</button>
+          </div>
+
+          <div class="chat-log" id="chat-log" aria-live="polite"></div>
+
+          <form class="chat-input" id="chat-form" autocomplete="off">
+            <input class="input" id="chat-text" maxlength="1500" placeholder="Ask about courses, fees, batches…" aria-label="Your message" />
+            <button class="send" type="submit" aria-label="Send">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORKFLOW ================= -->
+    <section class="section section-dark" id="workflow">
+      <div class="container">
+        <p class="eyebrow eyebrow-light" data-reveal="wipe">02 — The automation</p>
+        <h2 class="section-title light" data-reveal-group>
+          <span class="line-mask"><span>What happens after</span></span>
+          <span class="line-mask"><span style="--d:120ms">you hit submit.</span></span>
+        </h2>
+
+        <div class="flow">
+          <div class="flow-line" data-reveal="wipe" style="--d:200ms"></div>
+          <article class="flow-step" data-reveal="up" style="--d:250ms">
+            <span class="flow-num mono">01</span>
+            <h3>Capture</h3>
+            <p>Form details — plus your chat with Converso, if you had one — arrive at the API.</p>
+          </article>
+          <article class="flow-step" data-reveal="up" style="--d:350ms">
+            <span class="flow-num mono">02</span>
+            <h3>Store</h3>
+            <p>The lead is saved to the database and logged in the activity feed.</p>
+          </article>
+          <article class="flow-step flow-step-ai" data-reveal="up" style="--d:450ms">
+            <span class="flow-num mono">03</span>
+            <h3>Qualify with AI</h3>
+            <p>The LLM scores intent 0–100, tags it hot / warm / cold and writes a summary.</p>
+          </article>
+          <article class="flow-step" data-reveal="up" style="--d:550ms">
+            <span class="flow-num mono">04</span>
+            <h3>Alert</h3>
+            <p>The admin gets an email with the lead, its score and the AI summary.</p>
+          </article>
+          <article class="flow-step" data-reveal="up" style="--d:650ms">
+            <span class="flow-num mono">05</span>
+            <h3>Follow up</h3>
+            <p>The lead gets a personalised reply, written by AI, answering their question.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ENQUIRE ================= -->
+    <section class="section" id="enquire">
+      <div class="container enquire-grid">
+        <div>
+          <p class="eyebrow" data-reveal="wipe">03 — Enquire</p>
+          <h2 class="section-title" data-reveal-group>
+            <span class="line-mask"><span>Leave your details.</span></span>
+            <span class="line-mask"><span style="--d:120ms">Watch it work.</span></span>
+          </h2>
+
+          <form class="lead-form" id="lead-form" data-reveal="fade" style="--d:200ms" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="f-name">Full name *</label>
+                <input class="input" id="f-name" name="name" required minlength="2" maxlength="120" placeholder="Priya Sharma" />
+              </div>
+              <div class="field">
+                <label for="f-email">Email *</label>
+                <input class="input" id="f-email" name="email" type="email" required maxlength="200" placeholder="priya@example.com" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="f-phone">Phone</label>
+                <input class="input" id="f-phone" name="phone" maxlength="40" placeholder="+91 98xxx xxxxx" />
+              </div>
+              <div class="field">
+                <label for="f-interest">Interested in</label>
+                <select class="input" id="f-interest" name="interest">
+                  <option value="">Not sure yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-message">Message</label>
+              <textarea class="input" id="f-message" name="message" maxlength="2000" placeholder="Tell us what you'd like to learn and when you'd like to start."></textarea>
+            </div>
+            <label class="check" id="attach-chat-wrap" hidden>
+              <input type="checkbox" id="attach-chat" checked />
+              <span>Share my chat with Converso so the counsellor has context</span>
+            </label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <button class="btn btn-primary" type="submit" id="lead-submit">Submit enquiry <span class="arrow">→</span></button>
+          </form>
+        </div>
+
+        <aside class="trace" data-reveal="circle" style="--d:250ms" aria-live="polite">
+          <div class="trace-head">
+            <p class="mono">workflow · live run</p>
+            <span class="trace-state mono" id="trace-state">idle</span>
+          </div>
+          <ol class="trace-steps" id="trace-steps">
+            <li data-step><span class="tick"></span><div><p>Saved to database</p><small>waiting…</small></div></li>
+            <li data-step><span class="tick"></span><div><p>Qualified lead</p><small>waiting…</small></div></li>
+            <li data-step><span class="tick"></span><div><p>Alerted admin</p><small>waiting…</small></div></li>
+            <li data-step><span class="tick"></span><div><p>Replied to lead</p><small>waiting…</small></div></li>
+            <li data-step><span class="tick"></span><div><p>Workflow complete</p><small>waiting…</small></div></li>
+          </ol>
+          <div class="trace-result" id="trace-result" hidden></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="/" class="logo logo-light">Converso<span class="dot"></span></a>
+      <p>AI business automation assistant. Business data shown is a sample for a fictional academy.</p>
+      <div class="footer-links">
+        <a href="/admin">Admin dashboard</a>
+        <a href="/docs">API docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/reveal.js?v=3"></script>
+  <script src="/static/js/site.js?v=3"></script>
+</body>
+</html>

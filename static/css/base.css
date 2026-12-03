@@ -1,0 +1,172 @@
+/* ============ Converso design tokens ============
+   Forest green + sand beige, with ONE accent: electric purple ("volt").
+   Volt is used sparingly: logo dot, one hero word, focus rings,
+   intent-detected moments and the active workflow step. */
+:root {
+  --forest-950: #0b1c12;
+  --forest-900: #0f2418;
+  --forest-800: #163323;
+  --forest-700: #1f4430;
+  --forest-600: #2c5a40;
+  --forest-400: #6e8f76;
+  --forest-200: #c4d3c5;
+
+  --sand-50: #fbf8f1;
+  --sand-100: #f4eddf;
+  --sand-200: #e9dec7;
+  --sand-300: #dacaa8;
+  --sand-500: #a8936b;
+  --sand-700: #6b5b3e;
+
+  --ink: #13201a;
+  --ink-soft: #46554b;
+
+  --volt: #8b3dff;
+  --volt-bright: #a066ff;
+  --volt-soft: rgba(139, 61, 255, 0.12);
+
+  --ok: #2f8a57;
+  --warn: #b7791f;
+  --err: #c2412d;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(15, 36, 24, 0.06), 0 12px 32px -12px rgba(15, 36, 24, 0.18);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; } /* the hidden attribute must beat display:grid/flex rules */
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--sand-100);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--volt); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex; align-items: baseline; gap: 2px;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.45rem;
+  letter-spacing: -0.02em; text-decoration: none; color: var(--forest-900);
+}
+.logo .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--volt);
+  display: inline-block; transform: translateY(-1px);
+  box-shadow: 0 0 0 0 rgba(139, 61, 255, 0.5);
+  animation: pulse 2.6s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(139, 61, 255, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(139, 61, 255, 0); }
+}
+
+/* ---------- Buttons (clip-path hover fill) ---------- */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px; border-radius: 999px; border: 1.5px solid var(--forest-900);
+  font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+  transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  clip-path: circle(0% at 50% 100%);
+  transition: clip-path 0.55s var(--ease-out);
+}
+.btn:hover::before { clip-path: circle(140% at 50% 100%); }
+.btn .arrow { transition: transform 0.4s var(--ease-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.btn-primary { background: var(--forest-900); color: var(--sand-50); }
+.btn-primary::before { background: var(--volt); }
+.btn-primary:hover { border-color: var(--volt); }
+
+.btn-ghost { background: transparent; color: var(--forest-900); }
+.btn-ghost::before { background: var(--forest-900); }
+.btn-ghost:hover { color: var(--sand-50); }
+
+.btn[disabled] { opacity: 0.6; cursor: progress; }
+
+/* ---------- Pills / badges ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--sand-50); border: 1px solid var(--sand-300);
+  font-size: 0.8rem; font-weight: 600; color: var(--forest-700);
+}
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.badge-hot  { background: var(--volt); color: #fff; }
+.badge-warm { background: var(--sand-300); color: var(--sand-700); }
+.badge-cold { background: var(--forest-200); color: var(--forest-700); }
+
+/* ---------- Clip-path reveal system ----------
+   Add data-reveal="up|wipe|circle|diag" to any element.
+   JS adds .is-in when it scrolls into view. Stagger with style="--d: 120ms". */
+[data-reveal] {
+  transition: clip-path 1.1s var(--ease-in-out), opacity 0.8s var(--ease-out), transform 1.1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal="up"]     { clip-path: inset(100% 0 0 0); transform: translateY(24px); }
+[data-reveal="wipe"]   { clip-path: inset(0 100% 0 0); }
+[data-reveal="circle"] { clip-path: circle(0% at 70% 40%); }
+[data-reveal="diag"]   { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+[data-reveal="fade"]   { opacity: 0; transform: translateY(16px); }
+
+[data-reveal="up"].is-in     { clip-path: inset(-10% -5% -10% -5%); transform: none; }
+[data-reveal="wipe"].is-in   { clip-path: inset(0 0 0 0); }
+[data-reveal="circle"].is-in { clip-path: circle(150% at 70% 40%); }
+[data-reveal="diag"].is-in   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+[data-reveal="fade"].is-in   { opacity: 1; transform: none; }
+
+/* Headline lines: each line slides up from behind a mask */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line-mask > span {
+  display: inline-block; transform: translateY(105%);
+  transition: transform 1.1s var(--ease-out); transition-delay: var(--d, 0ms);
+}
+.is-in .line-mask > span, .line-mask.is-in > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { clip-path: none !important; opacity: 1 !important; transform: none !important; }
+  .line-mask > span { transform: none !important; }
+}
+
+/* ---------- Forms ---------- */
+.field { display: grid; gap: 6px; }
+.field label { font-size: 0.8rem; font-weight: 700; color: var(--forest-700); letter-spacing: 0.02em; }
+.input {
+  width: 100%; padding: 13px 15px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--sand-300); background: var(--sand-50);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.input:focus { outline: none; border-color: var(--forest-600); box-shadow: 0 0 0 4px rgba(44, 90, 64, 0.12); }
+textarea.input { resize: vertical; min-height: 110px; }
+
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--ink-soft); }

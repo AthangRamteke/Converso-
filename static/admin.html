@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Converso — Admin</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f2418'/><circle cx='22' cy='22' r='4' fill='%238b3dff'/><text x='7' y='22' font-family='Georgia' font-size='17' fill='%23f4eddf'>c</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/base.css?v=3" />
+  <link rel="stylesheet" href="/static/css/admin.css?v=3" />
+</head>
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <section class="login" id="login">
+    <form class="login-card" id="login-form" data-reveal="circle">
+      <a href="/" class="logo">Converso<span class="dot"></span></a>
+      <h1>Admin dashboard</h1>
+      <p class="muted">Leads, chats and every automation step in one place.</p>
+      <div class="field">
+        <label for="pw">Admin password</label>
+        <input class="input" id="pw" type="password" autocomplete="current-password" required />
+      </div>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Sign in <span class="arrow">→</span></button>
+    </form>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div class="dash" id="dash" hidden>
+    <header class="topbar">
+      <a href="/" class="logo">Converso<span class="dot"></span></a>
+      <span class="tag mono">admin</span>
+      <div class="status-chips" id="status-chips"></div>
+      <div class="top-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-refresh">Refresh</button>
+        <button class="btn btn-ghost btn-sm" id="btn-csv">Export CSV</button>
+        <button class="btn btn-primary btn-sm" id="btn-logout">Log out</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <section class="stats" id="stats">
+        <article class="stat stat-feature" data-reveal="wipe">
+          <p class="stat-label">Total leads</p>
+          <p class="stat-value" id="s-total">–</p>
+          <div class="temp-bar" id="temp-bar"><span class="hot"></span><span class="warm"></span><span class="cold"></span></div>
+          <p class="temp-legend mono" id="temp-legend"></p>
+        </article>
+        <article class="stat" data-reveal="wipe" style="--d:80ms">
+          <p class="stat-label">Hot leads</p>
+          <p class="stat-value" id="s-hot">–</p>
+          <p class="stat-sub">score ≥ 70</p>
+        </article>
+        <article class="stat" data-reveal="wipe" style="--d:160ms">
+          <p class="stat-label">Chat sessions</p>
+          <p class="stat-value" id="s-chats">–</p>
+          <p class="stat-sub" id="s-msgs"></p>
+        </article>
+        <article class="stat" data-reveal="wipe" style="--d:240ms">
+          <p class="stat-label">Emails sent</p>
+          <p class="stat-value" id="s-emails">–</p>
+          <p class="stat-sub">alerts + replies</p>
+        </article>
+      </section>
+
+      <section class="panels">
+        <div class="panel panel-main" data-reveal="up" style="--d:120ms">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="leads" role="tab">Leads</button>
+            <button class="tab" data-tab="chats" role="tab">Chats</button>
+            <span class="tab-ink" id="tab-ink"></span>
+          </div>
+
+          <div class="tab-body" data-body="leads">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Lead</th><th>Interest</th><th>Score</th><th>Source</th><th>When</th></tr>
+                </thead>
+                <tbody id="leads-body"></tbody>
+              </table>
+              <p class="empty" id="leads-empty" hidden>No leads yet. Submit the enquiry form on the home page.</p>
+            </div>
+          </div>
+
+          <div class="tab-body" data-body="chats" hidden>
+            <ul class="chat-list" id="chat-list"></ul>
+            <p class="empty" id="chats-empty" hidden>No chats yet.</p>
+          </div>
+        </div>
+
+        <aside class="panel panel-side" data-reveal="up" style="--d:220ms">
+          <div class="panel-head">
+            <h2>Automation activity</h2>
+            <span class="live mono"><span class="live-dot"></span> live</span>
+          </div>
+          <ol class="feed" id="feed"></ol>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= DETAIL DRAWER ================= -->
+  <div class="drawer-scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div id="drawer-content"></div>
+  </aside>
+
+  <script src="/static/js/reveal.js?v=3"></script>
+  <script src="/static/js/admin.js?v=3"></script>
+</body>
+</html>
