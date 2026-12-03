@@ -8,6 +8,8 @@ The demo is set up for *Verdant Labs Academy*, a fictional training institute. R
 [`data/knowledge_base.json`](data/knowledge_base.json) to point it at any business.
 
 - **Live demo:** https://converso-ai-mu.vercel.app (admin dashboard at `/admin`)
+
+![Converso landing page](static/og.png)
 - **Demo video:** `<your-video-link>`
 - **Architecture:** [docs/architecture.md](docs/architecture.md)
 
@@ -23,6 +25,7 @@ The demo is set up for *Verdant Labs Academy*, a fictional training institute. R
 | **Automation workflow** | On submit: save → AI qualifies (score 0–100, hot/warm/cold, summary, personalised reply) → email the admin → email the lead → mark processed. Every step is logged, and the page shows it running live. |
 | **Course catalogue** | Course cards (duration, mode, fee, EMI, next batch, topics) rendered from the same knowledge base the AI answers from. "Ask Converso" starts a chat about the course; "Enquire" pre-fills the form. |
 | **Admin dashboard** | Password-protected. Stats with conversion rate, a **leads-by-course chart** (hot/warm/cold stacked bars), leads table with hot/warm/cold and stage filters, a **sales pipeline** (New → Contacted → Enrolled / Lost) per lead, AI summary and AI-written reply, chat transcripts, live activity feed, CSV export. The leads table, chat list and activity feed each scroll inside a fixed-height panel (the leads table keeps its header visible), so the page stays the same length as leads come in. |
+| **Social preview** | Open Graph tags and a 1200×630 screenshot ([`static/og.png`](static/og.png)), so the live link shows a card with picture, title and description when shared on WhatsApp, LinkedIn or Slack. Chat apps cache previews: if an old plain card shows, share the link as `https://converso-ai-mu.vercel.app/?v=2`, or refresh it in LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/). |
 | **Deployment** | Dockerfile + Render blueprint (`render.yaml`). Health check at `/health`, API docs at `/docs`. |
 
 The app keeps working without keys: if there's no Gemini key it answers by keyword search over the
@@ -58,7 +61,7 @@ converso/
 │       ├── automation.py  # the lead workflow
 │       └── notifier.py    # email (SMTP / Brevo)
 ├── data/knowledge_base.json
-├── static/                # index.html, admin.html, css/, js/
+├── static/                # index.html, admin.html, css/, js/, og.png (social preview)
 ├── docs/architecture.md   # diagrams + design decisions
 ├── Dockerfile
 ├── render.yaml
