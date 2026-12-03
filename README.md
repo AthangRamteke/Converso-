@@ -7,7 +7,7 @@ and shows everything on an **admin dashboard**.
 The demo is set up for *Verdant Labs Academy*, a fictional training institute. Replace
 [`data/knowledge_base.json`](data/knowledge_base.json) to point it at any business.
 
-- **Live demo:** `<your-live-link>`
+- **Live demo:** https://converso-ai-mu.vercel.app (admin dashboard at `/admin`)
 - **Demo video:** `<your-video-link>`
 - **Architecture:** [docs/architecture.md](docs/architecture.md)
 
