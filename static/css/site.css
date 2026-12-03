@@ -276,7 +276,9 @@
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .footer p { margin: 0; font-size: 0.86rem; max-width: 30rem; }
 .logo-light { color: var(--sand-50); }
-.footer-links { display: flex; gap: 22px; font-size: 0.86rem; }
+.footer-text { display: grid; gap: 6px; }
+.footer .footer-credit { font-size: 0.78rem; color: var(--forest-400); }
+.footer-links { display: flex; gap: 22px; font-size: 0.86rem; flex-wrap: wrap; }
 .footer-links a { text-decoration: none; } .footer-links a:hover { color: var(--sand-50); }
 
 /* ---------- Responsive ---------- */

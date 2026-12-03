@@ -10,7 +10,6 @@ The demo is set up for *Verdant Labs Academy*, a fictional training institute. R
 - **Live demo:** https://converso-ai-mu.vercel.app (admin dashboard at `/admin`)
 
 ![Converso landing page](static/og.png)
-- **Demo video:** `<your-video-link>`
 - **Architecture:** [docs/architecture.md](docs/architecture.md)
 
 ---
