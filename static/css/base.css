@@ -87,7 +87,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 10px;
   padding: 14px 24px; border-radius: 999px; border: 1.5px solid var(--forest-900);
-  font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+  font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
 }
 .btn::before {

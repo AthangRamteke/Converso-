@@ -234,6 +234,7 @@
     email_lead: "reply to lead",
     lead_processed: "workflow complete",
     stage_changed: "stage updated",
+    lead_deleted: "lead deleted",
   };
 
   async function loadActivity() {
@@ -298,8 +299,35 @@
       <div class="ai-box"><span class="label">◆ summary for sales</span>${esc(l.ai_summary || "—")}</div>
       <h3>AI-written reply to the lead</h3>
       <div class="reply-box">${esc(l.ai_reply || "—")}</div>
+      <div class="danger-zone">
+        <button class="btn-danger" data-delete="${l.id}" data-name="${esc(l.name)}">Delete lead</button>
+        <p>Permanently removes this lead and its activity entries.</p>
+      </div>
     `;
   }
+
+  // Delete from the drawer: confirm first, because this cannot be undone.
+  $("#drawer-content").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-delete]");
+    if (!btn) return;
+    const id = Number(btn.dataset.delete);
+    if (!confirm(`Delete lead #${id} (${btn.dataset.name})?\n\nThis permanently removes it and cannot be undone.`)) return;
+    btn.disabled = true;
+    btn.textContent = "Deleting…";
+    try {
+      await api(`/api/admin/leads/${id}`, { method: "DELETE" });
+      leadsCache = leadsCache.filter((l) => l.id !== id);
+      closeDrawer();
+      renderLeads();
+      loadStats();
+      loadActivity();
+      loadChart();
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = "Delete failed — try again";
+    }
+  });
 
   $("#leads-body").addEventListener("click", (e) => {
     const row = e.target.closest("tr");

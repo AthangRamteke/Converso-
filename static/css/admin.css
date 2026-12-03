@@ -108,6 +108,16 @@ body { background: var(--sand-100); }
 .stage-picker button:disabled { opacity: 0.6; cursor: progress; }
 .stage-hint { font-size: 0.78rem; color: var(--ink-soft); margin: 8px 0 0; }
 
+/* ---------- Delete ---------- */
+.danger-zone { margin-top: 34px; padding-top: 20px; border-top: 1px dashed var(--sand-300); display: grid; gap: 8px; justify-items: start; }
+.danger-zone p { margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
+.btn-danger {
+  padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--err); background: transparent;
+  color: var(--err); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: background 0.25s, color 0.25s;
+}
+.btn-danger:hover { background: var(--err); color: #fff; }
+.btn-danger:disabled { opacity: 0.6; cursor: progress; }
+
 /* ---------- Tabs ---------- */
 .tabs { position: relative; display: flex; gap: 6px; padding: 12px 14px 0; border-bottom: 1px solid var(--sand-200); }
 .tab { background: none; border: none; padding: 10px 14px 14px; font-weight: 700; font-size: 0.92rem; color: var(--ink-soft); cursor: pointer; }

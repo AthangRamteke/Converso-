@@ -5,7 +5,7 @@ import secrets
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -69,6 +69,21 @@ def update_stage(lead_id: int, body: StageUpdate, db: Session = Depends(get_db))
         db.commit()
         db.refresh(lead)
     return lead
+
+
+@router.delete("/leads/{lead_id}")
+def delete_lead(lead_id: int, db: Session = Depends(get_db)):
+    """Permanently remove a lead (spam, duplicates, test entries) and its activity entries."""
+    lead = db.get(Lead, lead_id)
+    if not lead:
+        raise HTTPException(404, "Lead not found")
+    name = lead.name
+    db.execute(delete(ActivityLog).where(ActivityLog.lead_id == lead_id))
+    db.delete(lead)
+    # Keep an audit trail that a deletion happened (not linked to the removed lead).
+    db.add(ActivityLog(kind="lead_deleted", detail=f"Lead #{lead_id} {name} deleted by admin"))
+    db.commit()
+    return {"ok": True, "deleted": lead_id}
 
 
 @router.get("/analytics/by-course", response_model=list[CourseInterest])
