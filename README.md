@@ -22,7 +22,7 @@ The demo is set up for *Verdant Labs Academy*, a fictional training institute. R
 | **Data storage** | SQLAlchemy: SQLite locally, Postgres (Neon/Supabase) in production. Tables: `leads`, `chat_messages`, `activity_log`. |
 | **Automation workflow** | On submit: save → AI qualifies (score 0–100, hot/warm/cold, summary, personalised reply) → email the admin → email the lead → mark processed. Every step is logged, and the page shows it running live. |
 | **Course catalogue** | Course cards (duration, mode, fee, EMI, next batch, topics) rendered from the same knowledge base the AI answers from. "Ask Converso" starts a chat about the course; "Enquire" pre-fills the form. |
-| **Admin dashboard** | Password-protected. Stats with conversion rate, a **leads-by-course chart** (hot/warm/cold stacked bars), leads table with hot/warm/cold and stage filters, a **sales pipeline** (New → Contacted → Enrolled / Lost) per lead, AI summary and AI-written reply, chat transcripts, live activity feed, CSV export. |
+| **Admin dashboard** | Password-protected. Stats with conversion rate, a **leads-by-course chart** (hot/warm/cold stacked bars), leads table with hot/warm/cold and stage filters, a **sales pipeline** (New → Contacted → Enrolled / Lost) per lead, AI summary and AI-written reply, chat transcripts, live activity feed, CSV export. The leads table, chat list and activity feed each scroll inside a fixed-height panel (the leads table keeps its header visible), so the page stays the same length as leads come in. |
 | **Deployment** | Dockerfile + Render blueprint (`render.yaml`). Health check at `/health`, API docs at `/docs`. |
 
 The app keeps working without keys: if there's no Gemini key it answers by keyword search over the
