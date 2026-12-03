@@ -105,15 +105,23 @@ def leads_by_course(db: Session = Depends(get_db)):
     return [CourseInterest(course=c, total=sum(v.values()), **v) for c, v in buckets.items()]
 
 
+def _excel_text(value: str | None) -> str:
+    """Write a value so Excel keeps it as text: phone numbers would otherwise show as 8.91E+09."""
+    if not value:
+        return ""
+    return '="' + value.replace('"', '""') + '"'
+
+
 @router.get("/leads.csv")
 def leads_csv(db: Session = Depends(get_db)):
     rows = db.scalars(select(Lead).order_by(Lead.id.desc())).all()
     buf = io.StringIO()
+    buf.write("﻿")  # UTF-8 marker so Excel shows ₹, — and non-English names correctly
     w = csv.writer(buf)
     w.writerow(["id", "created_at", "name", "email", "phone", "interest", "source",
                 "ai_score", "temperature", "stage", "ai_summary", "message"])
     for r in rows:
-        w.writerow([r.id, r.created_at.isoformat(), r.name, r.email, r.phone, r.interest, r.source,
+        w.writerow([r.id, r.created_at.isoformat(), r.name, r.email, _excel_text(r.phone), r.interest, r.source,
                     r.ai_score, r.temperature, r.stage, r.ai_summary, r.message])
     buf.seek(0)
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",

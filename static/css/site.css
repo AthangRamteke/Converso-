@@ -30,7 +30,7 @@
   position: absolute; inset: 0; z-index: -1;
   background:
     radial-gradient(60% 70% at 85% 30%, var(--forest-800) 0%, var(--forest-800) 48%, transparent 48.2%),
-    radial-gradient(28% 32% at 72% 82%, var(--sand-200) 0%, var(--sand-200) 99%, transparent 100%);
+    radial-gradient(28% 32% at 72% 66%, var(--sand-200) 0%, var(--sand-200) 99%, transparent 100%);
 }
 .hero-bg.is-in { transition-duration: 1.8s; }
 
