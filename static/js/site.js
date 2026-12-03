@@ -19,8 +19,65 @@
       const sel = $("#f-interest");
       m.courses.forEach((c) => sel.insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
       $("#mode-label").textContent = m.llm_enabled ? "Online · Gemini" : "Online · offline-KB mode";
+      renderCourses(m.course_details || [], m.policies || {});
     })
     .catch(() => {});
+
+  // ---------------- Course cards ----------------
+  const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+
+  function renderCourses(courses, policies) {
+    const grid = $("#course-grid");
+    if (!courses.length) return;
+    if (policies.demo_class) $("#courses-note").textContent = policies.demo_class;
+
+    // Flag the course whose batch starts first (the one purple accent in this section).
+    const starts = courses.map((c) => Date.parse(c.next_batch));
+    const soonest = starts.indexOf(Math.min(...starts.filter((t) => !isNaN(t))));
+
+    grid.innerHTML = courses
+      .map((c, i) => {
+        const covers = c.covers.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
+        const more = c.covers.length > 4 ? `<span>+${c.covers.length - 4} more</span>` : "";
+        return `<article class="course" data-reveal="up" style="--d:${i * 110}ms">
+          <div class="course-top">
+            <span class="course-idx">0${i + 1}</span>
+            ${i === soonest ? '<span class="course-soon">● next to start</span>' : ""}
+          </div>
+          <h3>${esc(c.name)}</h3>
+          <p class="course-level">${esc(c.level)}</p>
+          <ul class="course-meta">
+            <li><span>duration</span><span>${esc(c.duration)}</span></li>
+            <li><span>mode</span><span>${esc(c.mode)}</span></li>
+            <li><span>next batch</span><span>${esc(c.next_batch)}</span></li>
+          </ul>
+          <div class="course-covers">${covers}${more}</div>
+          <div class="course-foot">
+            <p class="course-fee">${inr(c.fee_inr)}<small>${c.fee_inr > 20000 ? "No-cost EMI · 3, 6 or 9 months" : "One-time fee"}</small></p>
+            <div class="course-actions">
+              <button class="btn btn-ghost" data-ask="${esc(c.name)}">Ask Converso</button>
+              <button class="btn btn-primary" data-enquire="${esc(c.name)}">Enquire <span class="arrow">→</span></button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    if (window.revealAdd) window.revealAdd([...grid.querySelectorAll("[data-reveal]")]);
+
+    grid.addEventListener("click", (e) => {
+      const ask = e.target.closest("[data-ask]");
+      const enq = e.target.closest("[data-enquire]");
+      if (ask) {
+        document.getElementById("assistant").scrollIntoView({ behavior: "smooth" });
+        send(`Tell me about the ${ask.dataset.ask} course — what will I learn and who is it for?`);
+      } else if (enq) {
+        $("#f-interest").value = enq.dataset.enquire;
+        document.getElementById("enquire").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => $("#f-name").focus({ preventScroll: true }), 600);
+      }
+    });
+  }
 
   // ---------------- Agent console (illustrative loop) ----------------
   const script = [

@@ -1,7 +1,10 @@
 """Request / response shapes (validated by Pydantic)."""
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+Stage = Literal["new", "contacted", "enrolled", "lost"]
 
 
 class ChatRequest(BaseModel):
@@ -45,7 +48,20 @@ class LeadOut(BaseModel):
     ai_summary: str
     ai_reply: str
     status: str
+    stage: str
     created_at: datetime
+
+
+class StageUpdate(BaseModel):
+    stage: Stage
+
+
+class CourseInterest(BaseModel):
+    course: str
+    hot: int
+    warm: int
+    cold: int
+    total: int
 
 
 class LeadSubmitResponse(BaseModel):
@@ -70,6 +86,8 @@ class Stats(BaseModel):
     hot_leads: int
     warm_leads: int
     cold_leads: int
+    enrolled_leads: int
+    contacted_leads: int
     chat_sessions: int
     chat_messages: int
     emails_sent: int

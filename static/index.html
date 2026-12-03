@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/base.css?v=4" />
-  <link rel="stylesheet" href="/static/css/site.css?v=4" />
+  <link rel="stylesheet" href="/static/css/base.css?v=5" />
+  <link rel="stylesheet" href="/static/css/site.css?v=5" />
 </head>
 <body>
 
@@ -19,6 +19,7 @@
     <div class="container nav-inner">
       <a href="/" class="logo">Converso<span class="dot"></span></a>
       <nav class="nav-links">
+        <a href="#courses">Courses</a>
         <a href="#assistant">Assistant</a>
         <a href="#workflow">Workflow</a>
         <a href="#enquire">Enquire</a>
@@ -72,11 +73,31 @@
       </div>
     </section>
 
+    <!-- ================= COURSES ================= -->
+    <section class="section section-courses" id="courses">
+      <div class="container">
+        <div class="courses-head">
+          <div>
+            <p class="eyebrow" data-reveal="wipe">01 — Courses</p>
+            <h2 class="section-title" data-reveal-group>
+              <span class="line-mask"><span>Four tracks.</span></span>
+              <span class="line-mask"><span style="--d:120ms">One next step.</span></span>
+            </h2>
+          </div>
+          <p class="muted courses-note" data-reveal="fade" style="--d:200ms" id="courses-note">
+            Live classes, recorded sessions and mentor-reviewed projects.
+          </p>
+        </div>
+        <!-- Cards are rendered by site.js from /api/meta (the same knowledge base the AI uses) -->
+        <div class="course-grid" id="course-grid"></div>
+      </div>
+    </section>
+
     <!-- ================= ASSISTANT ================= -->
     <section class="section" id="assistant">
       <div class="container assistant-grid">
         <div class="assistant-copy">
-          <p class="eyebrow" data-reveal="wipe">01 — The assistant</p>
+          <p class="eyebrow" data-reveal="wipe">02 — The assistant</p>
           <h2 class="section-title" data-reveal-group>
             <span class="line-mask"><span>Ask it anything</span></span>
             <span class="line-mask"><span style="--d:120ms">about the academy.</span></span>
@@ -121,7 +142,7 @@
     <!-- ================= WORKFLOW ================= -->
     <section class="section section-dark" id="workflow">
       <div class="container">
-        <p class="eyebrow eyebrow-light" data-reveal="wipe">02 — The automation</p>
+        <p class="eyebrow eyebrow-light" data-reveal="wipe">03 — The automation</p>
         <h2 class="section-title light" data-reveal-group>
           <span class="line-mask"><span>What happens after</span></span>
           <span class="line-mask"><span style="--d:120ms">you hit submit.</span></span>
@@ -162,7 +183,7 @@
     <section class="section" id="enquire">
       <div class="container enquire-grid">
         <div>
-          <p class="eyebrow" data-reveal="wipe">03 — Enquire</p>
+          <p class="eyebrow" data-reveal="wipe">04 — Enquire</p>
           <h2 class="section-title" data-reveal-group>
             <span class="line-mask"><span>Leave your details.</span></span>
             <span class="line-mask"><span style="--d:120ms">Watch it work.</span></span>
@@ -233,7 +254,7 @@
     </div>
   </footer>
 
-  <script src="/static/js/reveal.js?v=4"></script>
-  <script src="/static/js/site.js?v=4"></script>
+  <script src="/static/js/reveal.js?v=5"></script>
+  <script src="/static/js/site.js?v=5"></script>
 </body>
 </html>

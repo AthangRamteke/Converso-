@@ -27,7 +27,9 @@ class Lead(Base):
     temperature: Mapped[str] = mapped_column(String(10), default="")  # hot | warm | cold
     ai_summary: Mapped[str] = mapped_column(Text, default="")
     ai_reply: Mapped[str] = mapped_column(Text, default="")
-    status: Mapped[str] = mapped_column(String(20), default="new")  # new | processed
+    status: Mapped[str] = mapped_column(String(20), default="new")  # automation: new | processed
+    # Sales pipeline, set by the admin: new | contacted | enrolled | lost
+    stage: Mapped[str] = mapped_column(String(20), default="new", server_default="new")
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 

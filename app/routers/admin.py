@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.database import get_db
 from app.models import ActivityLog, ChatMessage, Lead
-from app.schemas import ActivityOut, LeadOut, Stats
+from app.schemas import ActivityOut, CourseInterest, LeadOut, StageUpdate, Stats
+from app.services import knowledge
 
 
 def require_admin(x_admin_key: str = Header(default="")) -> None:
@@ -29,17 +30,16 @@ def login():
 
 @router.get("/stats", response_model=Stats)
 def stats(db: Session = Depends(get_db)):
-    def count_leads(temp: str | None = None) -> int:
-        q = select(func.count(Lead.id))
-        if temp:
-            q = q.where(Lead.temperature == temp)
-        return db.scalar(q) or 0
+    def count_leads(*where) -> int:
+        return db.scalar(select(func.count(Lead.id)).where(*where)) or 0
 
     return Stats(
         total_leads=count_leads(),
-        hot_leads=count_leads("hot"),
-        warm_leads=count_leads("warm"),
-        cold_leads=count_leads("cold"),
+        hot_leads=count_leads(Lead.temperature == "hot"),
+        warm_leads=count_leads(Lead.temperature == "warm"),
+        cold_leads=count_leads(Lead.temperature == "cold"),
+        enrolled_leads=count_leads(Lead.stage == "enrolled"),
+        contacted_leads=count_leads(Lead.stage == "contacted"),
         chat_sessions=db.scalar(select(func.count(func.distinct(ChatMessage.session_id)))) or 0,
         chat_messages=db.scalar(select(func.count(ChatMessage.id))) or 0,
         emails_sent=db.scalar(select(func.count(ActivityLog.id)).where(
@@ -55,16 +55,51 @@ def leads(db: Session = Depends(get_db)):
     return db.scalars(select(Lead).order_by(Lead.id.desc()).limit(500)).all()
 
 
+@router.patch("/leads/{lead_id}", response_model=LeadOut)
+def update_stage(lead_id: int, body: StageUpdate, db: Session = Depends(get_db)):
+    """Move a lead through the sales pipeline: new → contacted → enrolled / lost."""
+    lead = db.get(Lead, lead_id)
+    if not lead:
+        raise HTTPException(404, "Lead not found")
+    if lead.stage != body.stage:
+        old = lead.stage
+        lead.stage = body.stage
+        db.add(ActivityLog(kind="stage_changed", lead_id=lead.id,
+                           detail=f"Lead #{lead.id} {lead.name}: {old} → {body.stage}"))
+        db.commit()
+        db.refresh(lead)
+    return lead
+
+
+@router.get("/analytics/by-course", response_model=list[CourseInterest])
+def leads_by_course(db: Session = Depends(get_db)):
+    """Lead counts per course, split by hot / warm / cold — feeds the dashboard chart."""
+    rows = db.execute(
+        select(Lead.interest, Lead.temperature, func.count(Lead.id))
+        .group_by(Lead.interest, Lead.temperature)
+    ).all()
+
+    # Start with every course at zero so courses with no leads still show up.
+    buckets = {name: {"hot": 0, "warm": 0, "cold": 0} for name in knowledge.course_names()}
+    for interest, temp, n in rows:
+        key = interest if interest in buckets else "Not sure yet"
+        buckets.setdefault(key, {"hot": 0, "warm": 0, "cold": 0})
+        if temp in ("hot", "warm", "cold"):
+            buckets[key][temp] += n
+
+    return [CourseInterest(course=c, total=sum(v.values()), **v) for c, v in buckets.items()]
+
+
 @router.get("/leads.csv")
 def leads_csv(db: Session = Depends(get_db)):
     rows = db.scalars(select(Lead).order_by(Lead.id.desc())).all()
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["id", "created_at", "name", "email", "phone", "interest", "source",
-                "ai_score", "temperature", "ai_summary", "message"])
+                "ai_score", "temperature", "stage", "ai_summary", "message"])
     for r in rows:
         w.writerow([r.id, r.created_at.isoformat(), r.name, r.email, r.phone, r.interest, r.source,
-                    r.ai_score, r.temperature, r.ai_summary, r.message])
+                    r.ai_score, r.temperature, r.stage, r.ai_summary, r.message])
     buf.seek(0)
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                              headers={"Content-Disposition": "attachment; filename=converso_leads.csv"})

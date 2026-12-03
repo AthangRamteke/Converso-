@@ -18,6 +18,10 @@ def meta():
         "business": kb["business"]["name"],
         "tagline": kb["business"]["tagline"],
         "courses": knowledge.course_names(),
+        # Full course details for the landing-page cards. Same source the AI answers
+        # from, so the page and the chatbot can never disagree.
+        "course_details": kb["courses"],
+        "policies": {"emi": kb["policies"]["emi"], "demo_class": kb["policies"]["demo_class"]},
         "llm_enabled": settings.llm_enabled,
     }
 

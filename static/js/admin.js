@@ -100,7 +100,7 @@
   // ---------------- Loading ----------------
   async function loadAll() {
     try {
-      await Promise.all([loadStats(), loadLeads(), loadChats(), loadActivity()]);
+      await Promise.all([loadStats(), loadLeads(), loadChats(), loadActivity(), loadChart()]);
       firstLoad = false;
     } catch (e) {
       if (e.message !== "unauthorised") console.error(e);
@@ -113,7 +113,9 @@
     $("#s-hot").textContent = s.hot_leads;
     $("#s-chats").textContent = s.chat_sessions;
     $("#s-msgs").textContent = `${s.chat_messages} messages`;
-    $("#s-emails").textContent = s.emails_sent;
+    $("#s-enrolled").textContent = s.enrolled_leads;
+    const conv = s.total_leads ? Math.round((s.enrolled_leads / s.total_leads) * 100) : 0;
+    $("#s-conversion").textContent = `${conv}% conversion · ${s.contacted_leads} contacted`;
 
     const total = s.total_leads || 1;
     const bar = $("#temp-bar");
@@ -128,10 +130,26 @@
       `<span class="status-chip ${s.database.includes("temporary") ? "off" : ""}">db: ${esc(s.database)}</span>`;
   }
 
+  // ---------------- Leads table + filters ----------------
+  const filters = { temp: "", stage: "" };
+  const stageBadge = (s) => `<span class="stage stage-${esc(s)}">${esc(s)}</span>`;
+
   async function loadLeads() {
     leadsCache = await (await api("/api/admin/leads")).json();
-    $("#leads-empty").hidden = leadsCache.length > 0;
-    $("#leads-body").innerHTML = leadsCache
+    renderLeads();
+  }
+
+  function renderLeads() {
+    const rows = leadsCache.filter(
+      (l) => (!filters.temp || l.temperature === filters.temp) && (!filters.stage || l.stage === filters.stage)
+    );
+    const filtering = filters.temp || filters.stage;
+    $("#filter-count").textContent = filtering ? `${rows.length} of ${leadsCache.length} leads` : `${leadsCache.length} leads`;
+    $("#leads-empty").hidden = rows.length > 0;
+    $("#leads-empty").textContent = leadsCache.length
+      ? "No leads match these filters."
+      : "No leads yet. Submit the enquiry form on the home page.";
+    $("#leads-body").innerHTML = rows
       .map((l) => {
         const fresh = !firstLoad && !seenLeads.has(l.id);
         seenLeads.add(l.id);
@@ -141,11 +159,57 @@
           <td><div class="score"><span class="score-num">${l.ai_score ?? "–"}</span>${
             l.temperature ? `<span class="badge badge-${esc(l.temperature)}">${esc(l.temperature)}</span>` : ""
           }</div></td>
+          <td>${stageBadge(l.stage)}</td>
           <td><span class="src">${esc(l.source)}</span></td>
           <td><span class="when" title="${esc(fullDate(l.created_at))}">${ago(l.created_at)}</span></td>
         </tr>`;
       })
       .join("");
+  }
+
+  $("#temp-filter").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    filters.temp = b.dataset.temp;
+    document.querySelectorAll("#temp-filter button").forEach((x) => x.classList.toggle("active", x === b));
+    renderLeads();
+  });
+  $("#stage-filter").addEventListener("change", (e) => {
+    filters.stage = e.target.value;
+    renderLeads();
+  });
+
+  // ---------------- Chart: leads by course (plain HTML/CSS stacked bars) ----------------
+  let lastChart = "";
+  async function loadChart() {
+    const data = await (await api("/api/admin/analytics/by-course")).json();
+    const key = JSON.stringify(data);
+    if (key === lastChart) return; // unchanged — don't replay the animation on every refresh
+    lastChart = key;
+
+    const chart = $("#chart");
+    const max = Math.max(1, ...data.map((d) => d.total));
+    if (!data.some((d) => d.total)) {
+      chart.innerHTML = '<p class="chart-empty">No leads yet — bars appear as enquiries come in.</p>';
+      return;
+    }
+    const pct = (n, of) => (of ? (n / of) * 100 : 0);
+    chart.innerHTML = data
+      .map(
+        (d) => `<div class="chart-row" title="${d.hot} hot · ${d.warm} warm · ${d.cold} cold">
+          <div class="chart-label"><b>${esc(d.course)}</b><span>${d.total}</span></div>
+          <div class="bar-track">
+            <div class="bar" style="width:${pct(d.total, max)}%">
+              <i class="hot" style="width:${pct(d.hot, d.total)}%"></i>
+              <i class="warm" style="width:${pct(d.warm, d.total)}%"></i>
+              <i class="cold" style="width:${pct(d.cold, d.total)}%"></i>
+            </div>
+          </div>
+        </div>`
+      )
+      .join("");
+    // Next tick: add .drawn so each bar wipes in with a clip-path transition.
+    setTimeout(() => chart.querySelectorAll(".bar").forEach((b) => b.classList.add("drawn")), 60);
   }
 
   async function loadChats() {
@@ -169,6 +233,7 @@
     email_admin: "admin alert",
     email_lead: "reply to lead",
     lead_processed: "workflow complete",
+    stage_changed: "stage updated",
   };
 
   async function loadActivity() {
@@ -207,30 +272,66 @@
   scrim.addEventListener("click", closeDrawer);
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeDrawer());
 
-  $("#leads-body").addEventListener("click", (e) => {
-    const row = e.target.closest("tr");
-    if (!row) return;
-    const l = leadsCache.find((x) => x.id === Number(row.dataset.id));
-    if (!l) return;
-    openDrawer(`
+  const STAGES = ["new", "contacted", "enrolled", "lost"];
+
+  function leadDrawer(l) {
+    return `
       <p class="mono muted">lead #${l.id} · ${esc(fullDate(l.created_at))}</p>
       <h2>${esc(l.name)}</h2>
       ${l.temperature ? `<span class="badge badge-${esc(l.temperature)}">${esc(l.temperature)} · ${l.ai_score}/100</span>` : ""}
+      <h3>Pipeline stage</h3>
+      <div class="stage-picker" data-lead="${l.id}">
+        ${STAGES.map((s) => `<button data-stage="${s}" class="${l.stage === s ? "active" : ""}">${s[0].toUpperCase() + s.slice(1)}</button>`).join("")}
+      </div>
+      <p class="stage-hint">New → Contacted after the first call → Enrolled or Lost.</p>
       <h3>Contact</h3>
       <dl class="kv">
         <dt>Email</dt><dd><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></dd>
         <dt>Phone</dt><dd>${esc(l.phone || "—")}</dd>
         <dt>Interest</dt><dd>${esc(l.interest || "—")}</dd>
         <dt>Source</dt><dd>${esc(l.source)}</dd>
-        <dt>Status</dt><dd>${esc(l.status)}</dd>
+        <dt>Automation</dt><dd>${esc(l.status)}</dd>
       </dl>
       <h3>Their message</h3>
       <p>${esc(l.message || "—")}</p>
       <h3>AI qualification</h3>
       <div class="ai-box"><span class="label">◆ summary for sales</span>${esc(l.ai_summary || "—")}</div>
-      <h3>Reply sent to lead</h3>
+      <h3>AI-written reply to the lead</h3>
       <div class="reply-box">${esc(l.ai_reply || "—")}</div>
-    `);
+    `;
+  }
+
+  $("#leads-body").addEventListener("click", (e) => {
+    const row = e.target.closest("tr");
+    if (!row) return;
+    const l = leadsCache.find((x) => x.id === Number(row.dataset.id));
+    if (l) openDrawer(leadDrawer(l));
+  });
+
+  // Stage change from the drawer: PATCH, then refresh everything that depends on it.
+  $("#drawer-content").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-stage]");
+    if (!btn || btn.classList.contains("active")) return;
+    const picker = btn.closest(".stage-picker");
+    const id = Number(picker.dataset.lead);
+    picker.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    try {
+      const res = await api(`/api/admin/leads/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stage: btn.dataset.stage }),
+      });
+      const updated = await res.json();
+      leadsCache = leadsCache.map((l) => (l.id === id ? updated : l));
+      picker.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      renderLeads();
+      loadStats();
+      loadActivity();
+    } catch (err) {
+      console.error(err);
+    } finally {
+      picker.querySelectorAll("button").forEach((b) => (b.disabled = false));
+    }
   });
 
   $("#chat-list").addEventListener("click", async (e) => {

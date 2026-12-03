@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/base.css?v=4" />
-  <link rel="stylesheet" href="/static/css/admin.css?v=4" />
+  <link rel="stylesheet" href="/static/css/base.css?v=5" />
+  <link rel="stylesheet" href="/static/css/admin.css?v=5" />
 </head>
 <body>
 
@@ -61,9 +61,9 @@
           <p class="stat-sub" id="s-msgs"></p>
         </article>
         <article class="stat" data-reveal="wipe" style="--d:240ms">
-          <p class="stat-label">Emails sent</p>
-          <p class="stat-value" id="s-emails">–</p>
-          <p class="stat-sub">alerts + replies</p>
+          <p class="stat-label">Enrolled</p>
+          <p class="stat-value" id="s-enrolled">–</p>
+          <p class="stat-sub" id="s-conversion"></p>
         </article>
       </section>
 
@@ -76,10 +76,26 @@
           </div>
 
           <div class="tab-body" data-body="leads">
+            <div class="filters">
+              <div class="seg" id="temp-filter" role="group" aria-label="Filter by temperature">
+                <button class="active" data-temp="">All</button>
+                <button data-temp="hot">Hot</button>
+                <button data-temp="warm">Warm</button>
+                <button data-temp="cold">Cold</button>
+              </div>
+              <select class="input input-sm" id="stage-filter" aria-label="Filter by stage">
+                <option value="">All stages</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="enrolled">Enrolled</option>
+                <option value="lost">Lost</option>
+              </select>
+              <span class="filter-count mono" id="filter-count"></span>
+            </div>
             <div class="table-wrap">
               <table class="table">
                 <thead>
-                  <tr><th>Lead</th><th>Interest</th><th>Score</th><th>Source</th><th>When</th></tr>
+                  <tr><th>Lead</th><th>Interest</th><th>Score</th><th>Stage</th><th>Source</th><th>When</th></tr>
                 </thead>
                 <tbody id="leads-body"></tbody>
               </table>
@@ -93,13 +109,26 @@
           </div>
         </div>
 
-        <aside class="panel panel-side" data-reveal="up" style="--d:220ms">
-          <div class="panel-head">
-            <h2>Automation activity</h2>
-            <span class="live mono"><span class="live-dot"></span> live</span>
-          </div>
-          <ol class="feed" id="feed"></ol>
-        </aside>
+        <div class="side-col">
+          <section class="panel" data-reveal="up" style="--d:180ms">
+            <div class="panel-head">
+              <h2>Leads by course</h2>
+              <div class="legend mono">
+                <span><i class="sw hot"></i>hot</span><span><i class="sw warm"></i>warm</span><span><i class="sw cold"></i>cold</span>
+              </div>
+            </div>
+            <!-- Horizontal stacked bars, drawn with plain HTML/CSS in admin.js -->
+            <div class="chart" id="chart"></div>
+          </section>
+
+          <aside class="panel panel-side" data-reveal="up" style="--d:260ms">
+            <div class="panel-head">
+              <h2>Automation activity</h2>
+              <span class="live mono"><span class="live-dot"></span> live</span>
+            </div>
+            <ol class="feed" id="feed"></ol>
+          </aside>
+        </div>
       </section>
     </main>
   </div>
@@ -111,7 +140,7 @@
     <div id="drawer-content"></div>
   </aside>
 
-  <script src="/static/js/reveal.js?v=4"></script>
-  <script src="/static/js/admin.js?v=4"></script>
+  <script src="/static/js/reveal.js?v=5"></script>
+  <script src="/static/js/admin.js?v=5"></script>
 </body>
 </html>

@@ -57,6 +57,57 @@ body { background: var(--sand-100); }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: pulseG 2s infinite; }
 @keyframes pulseG { 0% { box-shadow: 0 0 0 0 rgba(47,138,87,.5); } 70%,100% { box-shadow: 0 0 0 7px rgba(47,138,87,0); } }
 
+.side-col { display: grid; gap: 22px; }
+
+/* ---------- Chart: leads by course ---------- */
+.legend { display: flex; gap: 12px; font-size: 0.7rem; color: var(--ink-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.sw.hot, .bar .hot { background: var(--volt); }
+.sw.warm, .bar .warm { background: var(--sand-300); }
+.sw.cold, .bar .cold { background: var(--forest-400); }
+
+.chart { padding: 18px 20px 22px; display: grid; gap: 16px; }
+.chart-row { display: grid; gap: 6px; }
+.chart-label { display: flex; justify-content: space-between; gap: 10px; font-size: 0.84rem; }
+.chart-label b { font-weight: 600; }
+.chart-label span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
+.bar-track { height: 12px; border-radius: 99px; background: var(--sand-100); overflow: hidden; }
+.bar { display: flex; height: 100%; border-radius: 99px; overflow: hidden;
+  clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease-out); }
+.bar.drawn { clip-path: inset(0 0 0 0); }
+.bar i { height: 100%; display: block; }
+.chart-empty { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
+
+/* ---------- Filters ---------- */
+.filters { display: flex; align-items: center; gap: 12px; padding: 14px 18px 6px; flex-wrap: wrap; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--sand-100); border: 1px solid var(--sand-200); }
+.seg button {
+  border: none; background: none; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); transition: background 0.25s, color 0.25s;
+}
+.seg button.active { background: var(--forest-900); color: var(--sand-50); }
+.input-sm { width: auto; padding: 7px 12px; font-size: 0.82rem; border-radius: 999px; }
+.filter-count { font-size: 0.72rem; color: var(--sand-500); margin-left: auto; }
+
+/* ---------- Stage badges + picker ---------- */
+.stage { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; border: 1px solid transparent; }
+.stage-new { background: var(--sand-100); color: var(--sand-700); border-color: var(--sand-300); }
+.stage-contacted { background: var(--forest-200); color: var(--forest-800); }
+.stage-enrolled { background: var(--forest-800); color: var(--sand-50); }
+.stage-lost { background: transparent; color: var(--ink-soft); border-color: var(--sand-300); text-decoration: line-through; }
+
+.stage-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.stage-picker button {
+  padding: 10px 6px; border-radius: 10px; border: 1.5px solid var(--sand-300); background: #fff;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; color: var(--forest-800);
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.stage-picker button:hover { border-color: var(--forest-600); }
+.stage-picker button.active { background: var(--forest-900); border-color: var(--forest-900); color: var(--sand-50); }
+.stage-picker button:disabled { opacity: 0.6; cursor: progress; }
+.stage-hint { font-size: 0.78rem; color: var(--ink-soft); margin: 8px 0 0; }
+
 /* ---------- Tabs ---------- */
 .tabs { position: relative; display: flex; gap: 6px; padding: 12px 14px 0; border-bottom: 1px solid var(--sand-200); }
 .tab { background: none; border: none; padding: 10px 14px 14px; font-weight: 700; font-size: 0.92rem; color: var(--ink-soft); cursor: pointer; }

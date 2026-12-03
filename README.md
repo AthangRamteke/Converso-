@@ -21,7 +21,8 @@ The demo is set up for *Verdant Labs Academy*, a fictional training institute. R
 | **Lead capture** | Enquiry form (name, email, phone, course, message), validated on the client and the server. Can attach the visitor's chat transcript for context. |
 | **Data storage** | SQLAlchemy: SQLite locally, Postgres (Neon/Supabase) in production. Tables: `leads`, `chat_messages`, `activity_log`. |
 | **Automation workflow** | On submit: save → AI qualifies (score 0–100, hot/warm/cold, summary, personalised reply) → email the admin → email the lead → mark processed. Every step is logged, and the page shows it running live. |
-| **Admin dashboard** | Password-protected. Stats, lead-temperature bar, leads table with AI summary and the reply that was sent, chat transcripts, live activity feed, CSV export. |
+| **Course catalogue** | Course cards (duration, mode, fee, EMI, next batch, topics) rendered from the same knowledge base the AI answers from. "Ask Converso" starts a chat about the course; "Enquire" pre-fills the form. |
+| **Admin dashboard** | Password-protected. Stats with conversion rate, a **leads-by-course chart** (hot/warm/cold stacked bars), leads table with hot/warm/cold and stage filters, a **sales pipeline** (New → Contacted → Enrolled / Lost) per lead, AI summary and AI-written reply, chat transcripts, live activity feed, CSV export. |
 | **Deployment** | Dockerfile + Render blueprint (`render.yaml`). Health check at `/health`, API docs at `/docs`. |
 
 The app keeps working without keys: if there's no Gemini key it answers by keyword search over the
@@ -131,6 +132,8 @@ docker run -p 8000:8000 --env-file .env converso
 | POST | `/api/admin/login` | Checks the `X-Admin-Key` header |
 | GET | `/api/admin/stats` | Counts for the dashboard |
 | GET | `/api/admin/leads` · `/leads.csv` | Leads as JSON or CSV |
+| PATCH | `/api/admin/leads/{id}` | `{stage}`: move a lead through the pipeline |
+| GET | `/api/admin/analytics/by-course` | Lead counts per course by temperature (chart data) |
 | GET | `/api/admin/chats` · `/chats/{id}` | Chat sessions and transcripts |
 | GET | `/api/admin/activity` | Automation activity feed |
 

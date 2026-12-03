@@ -34,5 +34,12 @@
   window.addEventListener("resize", schedule);
   // Exposed so pages can re-check after un-hiding content (e.g. the admin dashboard).
   window.revealCheck = schedule;
+  // Register elements created after page load (e.g. course cards rendered from the API).
+  window.revealAdd = (els) => {
+    pending.push(...els);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+  };
   schedule();
 })();
