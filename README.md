@@ -94,7 +94,18 @@ Then open:
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | for smtp | For Gmail, use an App Password. |
 | `BREVO_API_KEY` | for brevo | From Brevo → SMTP & API → API keys. |
 
-## Deploy on Render (free)
+## Deploy on Vercel (live setup)
+
+Vercel detects the FastAPI app in `app/main.py` and runs it as a serverless function. `/static` is served from the CDN.
+
+1. Import the GitHub repo into Vercel. No build settings are needed, and every push to `main` redeploys.
+2. **Storage → Create Database → Neon (Postgres)**, connected to the project. This sets `DATABASE_URL` automatically.
+3. **Settings → Environment Variables:** add `GEMINI_API_KEY` and `ADMIN_PASSWORD` (plus the email variables if you want real emails).
+4. Redeploy. The admin dashboard's `db:` chip should show `postgres`.
+
+Without a database, Converso falls back to SQLite in `/tmp`. The site still works, but data resets whenever Vercel recycles the function, and the dashboard shows `db: sqlite (temporary)`.
+
+## Deploy on Render (alternative)
 
 1. Push this repo to GitHub.
 2. Create a free Postgres database on [Neon](https://neon.tech) and copy its connection string.

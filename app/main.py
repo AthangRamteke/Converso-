@@ -13,14 +13,18 @@ from app.routers import admin, public
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 
+# Create tables at import time rather than in a lifespan hook: on serverless
+# platforms (Vercel) each cold start imports the module, and create_all is idempotent.
+init_db()
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    init_db()
     logging.getLogger("converso").info(
         "Converso started | LLM: %s | email: %s | db: %s",
         "gemini" if settings.llm_enabled else "fallback (no key)",
         settings.EMAIL_PROVIDER,
-        settings.DATABASE_URL.split("://")[0],
+        settings.database_kind,
     )
     yield
 

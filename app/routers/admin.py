@@ -46,6 +46,7 @@ def stats(db: Session = Depends(get_db)):
             ActivityLog.kind.in_(["email_admin", "email_lead"]), ActivityLog.status == "ok")) or 0,
         llm_enabled=settings.llm_enabled,
         email_provider=settings.EMAIL_PROVIDER,
+        database=settings.database_kind,
     )
 
 

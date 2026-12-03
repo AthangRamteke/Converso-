@@ -9,7 +9,12 @@ load_dotenv(BASE_DIR / ".env")
 
 
 def _database_url() -> str:
-    url = os.getenv("DATABASE_URL", "sqlite:///./converso.db")
+    # DATABASE_URL (or POSTGRES_URL, which Vercel's Neon integration also sets).
+    url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL")
+    if not url:
+        # Vercel's filesystem is read-only except /tmp, and /tmp is wiped when the
+        # function instance is recycled — fine as a fallback, not for real data.
+        url = "sqlite:////tmp/converso.db" if os.getenv("VERCEL") else "sqlite:///./converso.db"
     # Hosted Postgres providers hand out "postgres://" or "postgresql://" URLs;
     # SQLAlchemy needs the driver name to use psycopg 3.
     if url.startswith("postgres://"):
@@ -45,6 +50,12 @@ class Settings:
     @property
     def llm_enabled(self) -> bool:
         return bool(self.GEMINI_API_KEY)
+
+    @property
+    def database_kind(self) -> str:
+        if self.DATABASE_URL.startswith("postgresql"):
+            return "postgres"
+        return "sqlite (temporary)" if self.DATABASE_URL.startswith("sqlite:////tmp") else "sqlite"
 
 
 settings = Settings()

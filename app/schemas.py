@@ -75,3 +75,4 @@ class Stats(BaseModel):
     emails_sent: int
     llm_enabled: bool
     email_provider: str
+    database: str

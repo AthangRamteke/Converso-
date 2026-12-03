@@ -124,7 +124,8 @@
 
     $("#status-chips").innerHTML =
       `<span class="status-chip ${s.llm_enabled ? "" : "off"}">LLM: ${s.llm_enabled ? "gemini" : "offline fallback"}</span>` +
-      `<span class="status-chip ${s.email_provider === "none" ? "off" : ""}">email: ${esc(s.email_provider)}</span>`;
+      `<span class="status-chip ${s.email_provider === "none" ? "off" : ""}">email: ${esc(s.email_provider)}</span>` +
+      `<span class="status-chip ${s.database.includes("temporary") ? "off" : ""}">db: ${esc(s.database)}</span>`;
   }
 
   async function loadLeads() {
